@@ -1,25 +1,64 @@
-# AI-Powered Tic Tac Toe Game
+<div align="center">
 
-Experience the classic game of Tic Tac Toe in a whole new way with our AI-powered Tic Tac Toe game, designed for both single and multiple users. Whether you're looking for a challenging solo experience or some friendly competition with friends, our game has got you covered.
+# AI-Powered Tic-Tac-Toe
 
-## Single Player Mode:
-Challenge yourself against a sophisticated AI opponent that adapts its strategy based on your moves. With multiple difficulty levels, ranging from beginner to expert, players of all skill levels can enjoy a tailored gaming experience. The AI utilizes advanced algorithms to make intelligent decisions, providing a dynamic and engaging gameplay session every time.
+**Terminal Tic-Tac-Toe with a minimax computer opponent.**
 
-## Multiplayer Mode:
-Invite friends or family to play Tic Tac Toe in a head-to-head battle. With a user-friendly interface, you can connect with opponents locally or online, making it easy to challenge players from across the globe. The game offers real-time gameplay, allowing you to experience the thrill of competition as you strategize and outmaneuver your opponent.
+A single Python file with no dependencies. Play against the computer or against another person on the same keyboard.
 
-## Key Features:
-- **Smart AI:** Experience challenging gameplay against an AI that adapts and learns from your moves, providing a variety of difficulties to match your skill level.
-- **Multiple Game Modes:** Enjoy both single-player and multiplayer modes for diverse gaming experiences.
-- **Interactive Interface:** A user-friendly interface that ensures smooth gameplay and a seamless transition between moves.
-- **Visual Appeal:** Stylish and visually pleasing design with customizable themes and game board options.
-- **Statistics and Leaderboards:** Track your progress with in-depth game statistics and compete for the top spot on global leaderboards.
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Embark on a journey of strategic thinking and friendly competition with our AI-powered Tic Tac Toe game. Whether you're honing your skills against an AI opponent or challenging friends, this modern twist on a classic game guarantees hours of entertainment and brain-teasing fun.
+</div>
 
-``` bash
-#To run the program you must have python installed
-#Check it by following command
-python --version
-#Now execute the file using the command below
-python main.py
+## Features
+
+- **Single player**: play X against the computer (O). You choose whether to move first.
+- **Two player**: X and O take turns on the same terminal.
+- **Minimax AI**: the computer searches every remaining move to the end of the game, so it never loses. The best you can get against it is a draw.
+- Prints the board after each move and announces the winner or a draw at the end.
+
+## How it works
+
+The board is a list of 9 cells: `0` is empty, `-1` is X, `1` is O.
+
+- `analyzeboard` checks the 8 winning lines (3 rows, 3 columns, 2 diagonals) and returns the winner, if any.
+- `minmax` recursively tries every empty cell for the current player and scores the result from that player's point of view (win `1`, draw `0`, loss `-1`), negating the score at each level (the negamax form of minimax).
+- `CompTurn` runs that search for each possible move and plays the one with the highest score.
+
+There is no pruning or depth limit. On a 3x3 board the full search is still fast.
+
+## Getting started
+
+Requires Python 3.
+
+```bash
+git clone https://github.com/talha-shahzad/AI-Powered_Tic-Tac-Toe.git
+cd AI-Powered_Tic-Tac-Toe
+python game.py
+```
+
+## How to play
+
+1. Enter `1` for single player or `2` for two player.
+2. In single player, enter `1` to move first or `0` to let the computer start.
+3. Enter a position from 1 to 9 when asked:
+
+```
+1 2 3
+4 5 6
+7 8 9
+```
+
+Choosing a cell that is already taken prints "Wrong Move" and ends the game. Positions must be whole numbers from 1 to 9.
+
+## Project structure
+
+```
+game.py    game logic, minimax AI and the terminal interface
+LICENSE    MIT License
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
